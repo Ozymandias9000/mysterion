@@ -1,0 +1,40 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "mysterion",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-10-30",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    // Pages come from the database, so the Worker draws them. /admin goes through the Worker
+    // first so its files are only served after the Access check. Anything else that is not a
+    // file reaches the Worker too ("none"), which answers with the 404 page.
+    "run_worker_first": ["/api/*", "/p/*", "/", "/submit", "/submit/", "/cli", "/cli/", "/admin", "/admin/*", "/__scheduled"], // /__scheduled: local cron tests (wrangler dev --test-scheduled); a 404 in production
+    "not_found_handling": "none",
+    "html_handling": "auto-trailing-slash"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "mysterion",
+      "database_id": "a9e78c95-00f0-412c-a5e4-05f72c083c30",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // Per-address limit on votes and submissions (per Cloudflare location, approximate).
+  // Re-read 20 followed sources every 30 minutes (each source about every 2.5 hours).
+  "triggers": { "crons": ["*/30 * * * *"] },
+  "ratelimits": [
+    { "name": "WRITE_LIMIT", "namespace_id": "1001", "simple": { "limit": 30, "period": 60 } }
+  ],
+  // Keep each request's log lines so errors and admin actions can be read afterwards.
+  "observability": { "enabled": true },
+  "vars": {
+    // Public: the Turnstile widget's site key (the secret is TURNSTILE_SECRET).
+    "TURNSTILE_SITE_KEY": "0x4AAAAAAGrPhcDnu3mOmurS"
+  }
+  // Secrets (wrangler secret put): TURNSTILE_SECRET, VOTER_SALT, OWNER_TOKEN,
+  // ACCESS_TEAM, ACCESS_AUD, ADMIN_EMAILS (Cloudflare Access in front of /admin; until set, /admin refuses everyone),
+  // and optionally GITHUB_TOKEN (import reads GitHub's API; without it GitHub allows 60 reads an hour per address).
+  // Local values live in .dev.vars, which override the vars above.
+}

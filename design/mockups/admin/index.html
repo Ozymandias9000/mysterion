@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>Admin · Mysterion (mockup)</title>
+<style>
+@font-face { font-family: "Cinzel"; src: url(fonts/cinzel-latin.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "EB Garamond"; src: url(fonts/eb-garamond-latin.woff2) format("woff2"); font-weight: 400 800; font-display: swap; }
+@font-face { font-family: "EB Garamond"; src: url(fonts/eb-garamond-italic-latin.woff2) format("woff2"); font-weight: 400 800; font-style: italic; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url(fonts/jetbrains-mono-latin.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+:root {
+  --ground: #0C0B0A; --ink: #CFC9BE; --mute: #989185; --rule: rgba(207,201,190,.22); --edge: rgba(207,201,190,.5);
+  --panel: #141311; --accent: #C4BEB3; --on-accent: #12100E; --warn: #D9A066;
+  --caps: "Cinzel", Georgia, serif; --serif: "EB Garamond", Garamond, Georgia, serif; --mono: "JetBrains Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: light) { :root:not([data-scheme="dark"]) {
+  --ground: #E6E1D6; --ink: #1D1A16; --mute: #5A544A; --rule: rgba(29,26,22,.26); --edge: rgba(29,26,22,.6);
+  --panel: #DAD4C8; --accent: #1D1A16; --on-accent: #E6E1D6; --warn: #8A4B12; } }
+:root[data-scheme="light"] {
+  --ground: #E6E1D6; --ink: #1D1A16; --mute: #5A544A; --rule: rgba(29,26,22,.26); --edge: rgba(29,26,22,.6);
+  --panel: #DAD4C8; --accent: #1D1A16; --on-accent: #E6E1D6; --warn: #8A4B12; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--ground); color: var(--ink); }
+body { font-family: var(--serif); font-size: 1.125rem; line-height: 1.45; }
+button, select, input, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.caps, .btn, .tab, th, .logo, label.f > span { font-family: var(--caps); text-transform: uppercase; letter-spacing: .2em; font-size: .72rem; }
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; padding: 18px clamp(16px, 3vw, 40px); border-bottom: 1px solid var(--rule); }
+.logo { font-size: .95rem; letter-spacing: .4em; margin-right: auto; }
+.logo b { font-weight: 400; color: var(--mute); }
+.tabs { display: flex; gap: 4px; }
+.tab { background: none; border: 1px solid transparent; padding: 12px 16px; min-height: 44px; cursor: pointer; color: var(--mute); }
+.tab[aria-selected="true"] { color: var(--ink); border-color: var(--edge); }
+main { padding: 24px clamp(16px, 3vw, 40px) 120px; max-width: 1240px; margin: 0 auto; }
+.btn { border: 1px solid var(--edge); background: transparent; padding: 12px 18px; min-height: 44px; cursor: pointer; white-space: nowrap; }
+.btn:hover:not(:disabled) { background: var(--accent); color: var(--on-accent); }
+.btn.solid { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.btn:disabled { opacity: .4; cursor: default; }
+.tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin-bottom: 18px; }
+label.f { display: grid; gap: 4px; min-width: 0; }
+label.f > span { color: var(--mute); }
+input[type="search"], select, textarea { background: var(--panel); border: 1px solid var(--rule); padding: 10px 12px; min-height: 44px; border-radius: 0; max-width: 100%; }
+textarea { width: 100%; font-family: var(--mono); font-size: .85rem; line-height: 1.6; resize: vertical; }
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; color: var(--mute); font-weight: 400; padding: 10px 10px; border-bottom: 1px solid var(--edge); white-space: nowrap; }
+td { padding: 8px 10px; border-bottom: 1px solid var(--rule); vertical-align: middle; }
+td.t { font-family: var(--caps); text-transform: uppercase; letter-spacing: .12em; font-size: .82rem; }
+td.s, td.n { color: var(--mute); font-size: 1rem; }
+td.n { text-align: right; font-variant-numeric: tabular-nums; }
+td select { min-height: 36px; padding: 4px 8px; font-size: 1rem; }
+input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--accent); margin: 0; vertical-align: middle; }
+td.c, th.c { width: 44px; }
+tr.sel td { background: var(--panel); }
+.flag { color: var(--warn); font-style: italic; font-size: 1rem; }
+.count { color: var(--mute); font-style: italic; margin: 0 0 10px; }
+.bar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 14px clamp(16px, 3vw, 40px); background: var(--panel); border-top: 1px solid var(--edge); }
+.bar[hidden] { display: none; }
+.bar .n { margin-right: auto; }
+.group { border: 1px solid var(--rule); margin-bottom: 18px; }
+.group > header { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; padding: 12px 14px; border-bottom: 1px solid var(--rule); background: var(--panel); }
+.group > header .name { font-family: var(--mono); font-size: .9rem; margin-right: auto; overflow-wrap: anywhere; }
+.item { border: 1px solid var(--rule); margin-bottom: 14px; }
+.item > header { display: grid; grid-template-columns: 28px 1fr auto; gap: 6px 14px; align-items: center; padding: 14px; }
+.item .meta { color: var(--mute); font-style: italic; font-size: 1rem; overflow-wrap: anywhere; }
+.item .acts { display: flex; gap: 8px; flex-wrap: wrap; }
+.item pre { margin: 0; padding: 14px; border-top: 1px solid var(--rule); font-family: var(--mono); font-size: .8rem; line-height: 1.6; white-space: pre-wrap; max-height: 220px; overflow: auto; }
+.empty { color: var(--mute); font-style: italic; padding: 40px 0; }
+.note { font-family: var(--mono); font-size: .7rem; color: var(--mute); border-bottom: 1px solid var(--rule); padding: 6px clamp(16px, 3vw, 40px); }
+.wrap { overflow-x: auto; }
+@media (max-width: 760px) {
+  .hide-s { display: none; }
+  .item > header { grid-template-columns: 28px 1fr; }
+  .item .acts { grid-column: 1 / -1; }
+  td.t { letter-spacing: .03em; font-size: .72rem; hyphens: auto; }
+  td { padding: 8px 6px; }
+  td select { max-width: 6.6rem; }
+  .tools label.f, .tools label.f > * { width: 100%; }
+  .tab { padding: 12px 10px; letter-spacing: .12em; }
+}
+</style>
+</head>
+<body>
+<div class="note">mockup · nothing here changes the live site · <a href="#" id="scheme" style="color:inherit">light/dark</a></div>
+<header class="top">
+  <div class="logo">Mysterion <b>admin</b></div>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" data-tab="review"></button>
+    <button class="tab" role="tab" data-tab="library"></button>
+    <button class="tab" role="tab" data-tab="import">Import</button>
+  </div>
+</header>
+<main id="main"></main>
+<div class="bar" id="bar" hidden></div>
+<script src="data.js"></script>
+<script>
+(() => {
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const $ = (s) => document.querySelector(s);
+  const cap = (s) => s[0].toUpperCase() + s.slice(1);
+  const catSelect = (v, attr) => `<select ${attr} aria-label="Category">${CATS.map((c) => `<option value="${c}"${c === v ? " selected" : ""}>${cap(c)}</option>`).join("")}</select>`;
+  // Sample data. The library is the real list; the review queue and the found skills are invented.
+  const S = {
+    tab: (location.hash.slice(1) || "review"),
+    lib: LIB.map((x) => ({ ...x })),
+    q: "", src: "", sel: new Set(), undo: null,
+    queue: [
+      { id: "q1", title: "Bisect a flaky test", author: "sam-r", cat: "debugging", src: "https://github.com/sam-r/prompts/blob/main/bisect-flaky.md", body: "Run the failing test 20 times and record the pass rate.\nHalve the commit range and repeat until one commit moves the rate.\nReport the commit, the rate before and after, and the smallest diff that explains it." },
+      { id: "q2", title: "Explain like a staff engineer", author: "priya", cat: "learning", src: "", body: "Explain the change below to someone who knows the language but not this codebase.\nStart with what breaks if it is reverted." },
+      { id: "q3", title: "BUY FOLLOWERS FAST", author: "x9promo", cat: "writing", src: "https://example.com/promo", body: "Visit our site for the best deals on followers." },
+    ],
+    qsel: new Set(), open: new Set(["q1"]),
+    links: "", found: null, pick: new Set(),
+  };
+  const sample = (repo, lic, names) => ({ repo, lic, items: names.map(([name, cat, needs]) => ({ key: repo + "/" + name, name, cat, needs: !!needs, have: S.lib.some((l) => l.repo === repo && l.id.endsWith(name)) })) });
+  const find = () => {
+    const repos = S.links.split(/\s+/).map((l) => (l.match(/github\.com\/([^/\s]+\/[^/\s]+)/) || [])[1]).filter(Boolean);
+    const known = {
+      "emilkowalski/skills": ["MIT", [["animate", "design", 1], ["gestures", "design"], ["break-ui", "testing", 1], ["write-swift", "coding"]]],
+      "janestreet/agent_skills": ["MIT", [["socratic-tutor", "learning"]]],
+    };
+    S.found = [...new Set(repos)].map((r) => known[r] ? sample(r, known[r][0], known[r][1]) : sample(r, r.includes("nolicence") ? "" : "MIT", [["code-tour", "learning"], ["release-notes", "writing"], ["schema-review", "review", 1]]));
+    S.pick = new Set(S.found.flatMap((g) => g.lic ? g.items.filter((i) => !i.have).map((i) => i.key) : []));
+  };
+
+  const views = {
+    review() {
+      if (!S.queue.length) return `<p class="empty">Nothing is waiting.</p>`;
+      return `<div class="tools"><label style="display:flex;gap:10px;align-items:center;min-height:44px"><input type="checkbox" id="qall" ${S.qsel.size === S.queue.length ? "checked" : ""}> Select all</label></div>` +
+        S.queue.map((x) => `<section class="item">
+          <header>
+            <input type="checkbox" data-q="${x.id}" aria-label="Select ${esc(x.title)}" ${S.qsel.has(x.id) ? "checked" : ""}>
+            <div><div class="caps" style="font-size:.85rem;letter-spacing:.12em">${esc(x.title)}</div>
+              <div class="meta">by ${esc(x.author)} · ${x.src ? `<a href="${esc(x.src)}" style="color:inherit" rel="noopener">${esc(x.src.replace("https://", ""))}</a>` : "pasted, no link"}</div></div>
+            <div class="acts">${catSelect(x.cat, `data-qcat="${x.id}"`)}
+              <button class="btn" data-toggle="${x.id}">${S.open.has(x.id) ? "Hide text" : "Show text"}</button>
+              <button class="btn solid" data-approve="${x.id}">Approve</button>
+              <button class="btn" data-reject="${x.id}">Reject</button></div>
+          </header>${S.open.has(x.id) ? `<pre>${esc(x.body)}</pre>` : ""}
+        </section>`).join("");
+    },
+    library() {
+      const words = S.q.toLowerCase().split(/\s+/).filter(Boolean);
+      const rows = S.lib.filter((x) => (!S.src || x.repo === S.src) && words.every((w) => (x.title + " " + x.author + " " + x.cat).toLowerCase().includes(w)));
+      const repos = [...new Set(S.lib.map((x) => x.repo))].sort((a, b) => a.localeCompare(b));
+      const all = rows.length && rows.every((x) => S.sel.has(x.id));
+      return `<div class="tools">
+          <label class="f"><span>Search</span><input type="search" id="q" value="${esc(S.q)}"></label>
+          <label class="f"><span>Source</span><select id="src"><option value="">All sources</option>${repos.map((r) => `<option${r === S.src ? " selected" : ""} value="${esc(r)}">${esc(r)} (${S.lib.filter((x) => x.repo === r).length})</option>`).join("")}</select></label>
+        </div>
+        <p class="count">${rows.length} of ${S.lib.length}</p>
+        ${rows.length ? `<div class="wrap"><table><thead><tr><th class="c"><input type="checkbox" id="all" aria-label="Select all shown" ${all ? "checked" : ""}></th><th>Title</th><th class="hide-s">Source</th><th>Category</th><th style="text-align:right">Votes</th></tr></thead><tbody>
+        ${rows.map((x) => `<tr class="${S.sel.has(x.id) ? "sel" : ""}"><td class="c"><input type="checkbox" data-id="${x.id}" aria-label="Select ${esc(x.title)}" ${S.sel.has(x.id) ? "checked" : ""}></td>
+          <td class="t">${esc(x.title)}</td><td class="s hide-s">${esc(x.repo)}</td><td>${catSelect(x.cat, `data-cat="${x.id}"`)}</td><td class="n">${x.votes}</td></tr>`).join("")}
+        </tbody></table></div>` : `<p class="empty">No matches</p>`}`;
+    },
+    import() {
+      const n = S.pick.size;
+      return `<label class="f"><span>Links, one per line: a repo, a folder or a single file</span>
+          <textarea id="links" rows="4" placeholder="https://github.com/owner/repo">${esc(S.links)}</textarea></label>
+        <div class="tools" style="margin-top:12px"><button class="btn solid" id="find">Find skills</button>
+          ${S.found ? `<button class="btn" id="imp" ${n ? "" : "disabled"}>Import ${n}</button>` : ""}</div>
+        ${S.found === null ? "" : S.found.length === 0 ? `<p class="empty">No GitHub links found.</p>` : S.found.map((g) => `<section class="group">
+          <header><span class="name">${esc(g.repo)}</span>
+            ${g.lic ? `<span class="caps">${g.lic}</span>` : `<span class="flag">No licence: link only, the text is not copied</span>`}
+            <button class="btn" data-grp="${esc(g.repo)}">${g.items.every((i) => i.have || S.pick.has(i.key)) ? "Clear" : "Select all"}</button></header>
+          <div class="wrap"><table><tbody>${g.items.map((i) => `<tr><td class="c"><input type="checkbox" data-pick="${esc(i.key)}" aria-label="Import ${esc(i.name)}" ${S.pick.has(i.key) ? "checked" : ""} ${i.have ? "disabled" : ""}></td>
+            <td class="t">${esc(i.name.replace(/-/g, " "))}</td>
+            <td>${i.have ? `<span class="meta" style="color:var(--mute);font-style:italic">Already in the library</span>` : catSelect(i.cat, `data-icat="${esc(i.key)}"`)}</td>
+            <td class="s hide-s">${i.needs ? `<span class="flag">Needs its folder: installs from source</span>` : ""}</td></tr>`).join("")}</tbody></table></div>
+        </section>`).join("")}`;
+    },
+  };
+
+  function bar() {
+    const b = $("#bar");
+    if (S.undo) { b.hidden = false; b.innerHTML = `<span class="n">${esc(S.undo.text)}</span><button class="btn" id="undo">Undo</button>`; return; }
+    if (S.tab === "library" && S.sel.size) {
+      b.hidden = false;
+      b.innerHTML = `<span class="n">${S.sel.size} selected</span>${catSelect("", 'id="setcat"').replace("<option", '<option value="" selected>Set category</option><option')}
+        <button class="btn" id="clear">Clear</button><button class="btn solid" id="del">Delete ${S.sel.size}</button>`;
+    } else if (S.tab === "review" && S.qsel.size) {
+      b.hidden = false;
+      b.innerHTML = `<span class="n">${S.qsel.size} selected</span><button class="btn" id="rejsel">Reject ${S.qsel.size}</button><button class="btn solid" id="appsel">Approve ${S.qsel.size}</button>`;
+    } else b.hidden = true;
+  }
+  function draw(keep) {
+    document.querySelectorAll(".tab").forEach((t) => {
+      t.setAttribute("aria-selected", String(t.dataset.tab === S.tab));
+      if (t.dataset.tab === "review") t.textContent = `Review ${S.queue.length}`;
+      if (t.dataset.tab === "library") t.textContent = `Library ${S.lib.length}`;
+    });
+    const f = keep && document.activeElement && document.activeElement.id, pos = f && document.activeElement.selectionStart;
+    $("#main").innerHTML = views[S.tab]();
+    if (f && $("#" + f)) { $("#" + f).focus(); try { $("#" + f).setSelectionRange(pos, pos); } catch {} }
+    bar();
+  }
+  const act = (text, back) => { S.undo = { text, back }; draw(); };
+  const approve = (ids, yes) => {
+    const before = { queue: [...S.queue], lib: [...S.lib] };
+    const hit = S.queue.filter((x) => ids.includes(x.id));
+    S.queue = S.queue.filter((x) => !ids.includes(x.id));
+    if (yes) S.lib = [...hit.map((x) => ({ id: x.id, title: x.title, author: x.author, cat: x.cat, repo: "contributed", needs: false, votes: 0 })), ...S.lib];
+    S.qsel.clear();
+    act(`${yes ? "Approved" : "Rejected"} ${hit.length}`, () => { S.queue = before.queue; S.lib = before.lib; });
+  };
+
+  document.addEventListener("click", (e) => {
+    const t = e.target, d = t.dataset || {};
+    if (t.id === "scheme") { e.preventDefault(); const r = document.documentElement; const dark = getComputedStyle(r).getPropertyValue("--ground").trim().toUpperCase() === "#0C0B0A"; r.dataset.scheme = dark ? "light" : "dark"; return; }
+    if (d.tab) { S.tab = d.tab; S.undo = null; history.replaceState(null, "", "#" + S.tab); return draw(); }
+    if (t.id === "undo") { S.undo.back(); S.undo = null; return draw(); }
+    if (S.undo && !t.closest("#bar")) S.undo = null;
+    if (d.toggle) { S.open.has(d.toggle) ? S.open.delete(d.toggle) : S.open.add(d.toggle); return draw(); }
+    if (d.approve) return approve([d.approve], true);
+    if (d.reject) return approve([d.reject], false);
+    if (t.id === "appsel") return approve([...S.qsel], true);
+    if (t.id === "rejsel") return approve([...S.qsel], false);
+    if (t.id === "clear") { S.sel.clear(); return draw(); }
+    if (t.id === "del") {
+      const before = [...S.lib], n = S.sel.size;
+      S.lib = S.lib.filter((x) => !S.sel.has(x.id)); S.sel.clear();
+      return act(`Deleted ${n}`, () => { S.lib = before; });
+    }
+    if (t.id === "find") { S.links = $("#links").value; find(); return draw(); }
+    if (t.id === "imp") {
+      const before = [...S.lib], add = S.found.flatMap((g) => g.items.filter((i) => S.pick.has(i.key)).map((i) => ({ id: g.repo.split("/")[0].toLowerCase() + "-" + i.name, title: cap(i.name.replace(/-/g, " ")), author: g.repo.split("/")[0], cat: i.cat, repo: g.repo, needs: i.needs, votes: 0 })));
+      S.lib = [...add, ...S.lib]; S.found = null; S.links = ""; S.pick.clear(); S.tab = "library"; S.q = ""; S.src = "";
+      return act(`Imported ${add.length}`, () => { S.lib = before; });
+    }
+    if (d.grp) { const g = S.found.find((x) => x.repo === d.grp), free = g.items.filter((i) => !i.have); const on = free.every((i) => S.pick.has(i.key)); free.forEach((i) => on ? S.pick.delete(i.key) : S.pick.add(i.key)); return draw(); }
+  });
+  document.addEventListener("change", (e) => {
+    const t = e.target, d = t.dataset;
+    if (t.id === "all") { const boxes = [...document.querySelectorAll("[data-id]")]; boxes.forEach((b) => t.checked ? S.sel.add(b.dataset.id) : S.sel.delete(b.dataset.id)); return draw(); }
+    if (t.id === "qall") { S.qsel = new Set(t.checked ? S.queue.map((x) => x.id) : []); return draw(); }
+    if (d.id) { t.checked ? S.sel.add(d.id) : S.sel.delete(d.id); return draw(); }
+    if (d.q) { t.checked ? S.qsel.add(d.q) : S.qsel.delete(d.q); return draw(); }
+    if (d.pick) { t.checked ? S.pick.add(d.pick) : S.pick.delete(d.pick); return draw(); }
+    if (d.cat) { S.lib.find((x) => x.id === d.cat).cat = t.value; return; }
+    if (d.qcat) { S.queue.find((x) => x.id === d.qcat).cat = t.value; return; }
+    if (d.icat) { S.found.flatMap((g) => g.items).find((i) => i.key === d.icat).cat = t.value; return; }
+    if (t.id === "src") { S.src = t.value; S.sel.clear(); return draw(); }
+    if (t.id === "setcat" && t.value) { const n = S.sel.size, before = S.lib.map((x) => ({ ...x })); S.lib.forEach((x) => { if (S.sel.has(x.id)) x.cat = t.value; }); S.sel.clear(); return act(`Set ${n} to ${cap(t.value)}`, () => { S.lib = before; }); }
+  });
+  document.addEventListener("input", (e) => { if (e.target.id === "q") { S.q = e.target.value; draw(true); } });
+  if (!views[S.tab]) S.tab = "review";
+  draw();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "mysterion-worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/*.test.ts",
+    "dev": "node scripts/build.mjs && wrangler d1 migrations apply mysterion --local && wrangler dev"
+  },
+  "devDependencies": {
+    "marked": "^18.4.1",
+    "wrangler": "4.156.0"
+  }
+}

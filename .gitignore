@@ -1,0 +1,11 @@
+.agents/skills/last30days/
+.l30/
+/bin/
+node_modules/
+.wrangler/
+worker/public/
+worker/src/generated/
+worker/.dev.vars
+worker/public.next/
+__pycache__/
+worker/load.sql

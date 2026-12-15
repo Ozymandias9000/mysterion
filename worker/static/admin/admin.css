@@ -1,0 +1,83 @@
+/* The admin page. Colours, type and buttons come from theme.css; this is its layout and the few
+   pieces the public page does not have (tabs, lists with ticks, the toast). */
+.admin { font-size: 1.05rem; }
+.admin [hidden] { display: none !important; }
+.a-top { gap: 12px 28px; }
+.a-top .logo { margin-right: 8px; }
+.a-tabs { display: flex; gap: 0 28px; margin-right: auto; }
+.a-tabs button, .a-seg button { display: inline-flex; align-items: baseline; gap: 9px; border: 0; border-bottom: 1px solid transparent; background: none; padding: 10px 0 8px; font-family: var(--caps); font-size: .74rem; letter-spacing: .24em; text-transform: uppercase; color: var(--mute); }
+.a-tabs button[aria-selected="true"], .a-seg button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+.a-tabs .n, .a-seg .n { font-family: var(--mono); font-size: .72rem; letter-spacing: 0; color: var(--mute); }
+.a-who { font-family: var(--mono); font-size: .8rem; color: var(--mute); }
+
+.a-main { max-width: 76rem; margin: 0 auto; padding: 24px 40px 120px; }
+.a-filters, .a-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.a-filters { margin-bottom: 18px; }
+.a-bar { position: sticky; top: 0; z-index: 5; background: var(--ground); padding: 12px 0; border-bottom: 1px solid var(--rule); margin-bottom: 12px; }
+.a-bar .btn { padding: 10px 16px; }
+.a-bar .btn:disabled { opacity: .4; cursor: default; }
+.a-bar .btn:disabled:hover { background: transparent; color: var(--ink); }
+.a-bar .btn-solid:disabled:hover { background: var(--accent); color: var(--on-accent); }
+.a-sel { color: var(--mute); font-style: italic; min-width: 6.5rem; }
+.a-check { display: inline-flex; align-items: center; gap: 8px; font-family: var(--caps); font-size: .68rem; letter-spacing: .22em; text-transform: uppercase; color: var(--mute); }
+.a-seg { display: flex; gap: 0 22px; margin-left: auto; }
+.admin select, .admin textarea { font-family: var(--serif); font-size: 1rem; color: var(--ink); background: var(--ground); border: 1px solid var(--rule); padding: 8px 10px; border-radius: 0; }
+.admin select:disabled { opacity: .4; }
+.admin input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); margin: 0; }
+.a-note, .a-meta { color: var(--mute); font-style: italic; }
+.a-note { margin: 0 0 12px; }
+
+.a-list { display: grid; gap: 8px; }
+.a-item { display: grid; grid-template-columns: 18px minmax(0, 1fr) 11rem; gap: 16px; align-items: start; padding: 16px; border: 1px solid var(--rule); }
+.a-item > .a-tick { margin-top: 4px; }
+.a-title { font-family: var(--caps); text-transform: uppercase; letter-spacing: .12em; font-size: .85rem; }
+.a-body > * + * { margin-top: 6px; }
+.a-sum { color: var(--text); }
+.a-link a { font-family: var(--mono); font-size: .8rem; color: var(--mute); }
+.a-body details summary { cursor: pointer; color: var(--mute); font-family: var(--caps); font-size: .66rem; letter-spacing: .22em; text-transform: uppercase; }
+.a-body pre { margin: 8px 0 0; max-height: 22rem; overflow: auto; white-space: pre-wrap; font-family: var(--mono); font-size: .82rem; background: var(--panel); border: 1px solid var(--rule); padding: 12px; }
+
+.a-row { display: grid; grid-template-columns: 18px minmax(0, 2.4fr) minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1.2fr) 7.5rem; gap: 14px; align-items: center; padding: 10px 14px; border: 1px solid var(--rule); }
+.a-row .a-c { min-width: 0; overflow-wrap: anywhere; }
+.a-name a { text-decoration: none; border-bottom: 1px solid var(--rule); }
+.a-name a:hover { border-color: var(--edge); }
+.a-from { font-family: var(--mono); font-size: .8rem; color: var(--mute); }
+.a-votes { text-align: right; color: var(--mute); font-variant-numeric: tabular-nums; }
+.a-flag { display: block; font-style: italic; color: var(--mute); font-size: .95rem; }
+.a-imp { grid-template-columns: 18px minmax(0, 2.4fr) minmax(0, 1fr) minmax(0, 2fr); }
+.a-imp .a-name { font-family: var(--mono); font-size: .85rem; }
+.a-state { color: var(--mute); font-style: italic; }
+.a-err { color: var(--ink); font-style: italic; }
+
+.a-find { display: grid; gap: 10px; margin-bottom: 24px; }
+.a-find label { font-family: var(--caps); font-size: .68rem; letter-spacing: .22em; text-transform: uppercase; color: var(--mute); }
+.a-find textarea { font-family: var(--mono); font-size: .9rem; width: 100%; }
+.a-find .btn { justify-self: start; }
+.a-group { margin-bottom: 28px; }
+.a-group > .a-meta { margin: 4px 0 10px; }
+
+.a-toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 50; display: flex; align-items: center; gap: 16px; max-width: min(44rem, calc(100vw - 32px)); padding: 12px 14px 12px 20px; background: var(--panel); color: var(--ink); border: 1px solid var(--edge); box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+.a-toast .btn { padding: 8px 14px; }
+.a-x { border: 0; background: none; font-size: 1.4rem; line-height: 1; color: var(--mute); padding: 0 4px; }
+.is-busy .a-main { cursor: progress; }
+.is-busy .a-bar .btn, .is-busy .a-find .btn { pointer-events: none; opacity: .5; }
+
+@media (max-width: 760px) {
+  .a-main { padding: 16px 16px 120px; }
+  .a-top { padding: 14px 16px; }
+  .a-tabs { order: 3; width: 100%; gap: 0 22px; }
+  .a-who { margin-left: auto; }
+  .a-seg { margin-left: 0; }
+  .a-filters .search input { width: 100%; }
+  .a-filters .search, .a-filters select { flex: 1 1 100%; }
+  .a-item { grid-template-columns: 18px minmax(0, 1fr); }
+  .a-item .a-cat { grid-column: 2; }
+  /* A phone row is the tick, the name on its own line, then the other facts on one wrapping line. */
+  .a-row, .a-imp { display: flex; flex-wrap: wrap; gap: 2px 14px; align-items: baseline; padding-left: 44px; position: relative; }
+  .a-row > .a-tick { position: absolute; left: 14px; top: 13px; }
+  .a-row .a-name { flex: 1 1 100%; }
+  .a-row .a-c:not(.a-name) { color: var(--mute); font-size: .95rem; }
+  .a-votes { text-align: left; }
+  .a-toast { bottom: 12px; left: 16px; right: 16px; transform: none; max-width: none; }
+  .a-toast #toast-text { flex: 1; min-width: 0; }
+}

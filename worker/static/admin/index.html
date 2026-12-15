@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>Admin · Mysterion</title>
+<meta name="color-scheme" content="dark light">
+<link rel="stylesheet" href="/assets/base.css">
+<link rel="stylesheet" href="/assets/theme.css">
+<link rel="stylesheet" href="/admin/admin.css">
+<script src="/admin/admin.js" defer></script>
+</head>
+<body class="admin">
+<header class="top a-top">
+<a class="logo" href="/"><span>Mysterion</span></a>
+<nav class="a-tabs" role="tablist" aria-label="Admin">
+<button role="tab" id="tab-review" aria-controls="review" aria-selected="true">Review<span class="n" id="n-review"></span></button>
+<button role="tab" id="tab-library" aria-controls="library" aria-selected="false">Library<span class="n" id="n-library"></span></button>
+<button role="tab" id="tab-import" aria-controls="import" aria-selected="false">Import</button>
+</nav>
+<span class="a-who" id="who"></span>
+</header>
+
+<main class="a-main">
+<section id="review" role="tabpanel" aria-labelledby="tab-review">
+<div class="a-bar">
+<label class="a-check"><input type="checkbox" id="review-all"> All</label>
+<span class="a-sel" id="review-sel"></span>
+<button class="btn btn-solid" id="approve" type="button" disabled>Approve</button>
+<button class="btn" id="reject" type="button" disabled>Reject</button>
+</div>
+<ol class="a-list" id="review-list"></ol>
+<p class="empty" id="review-empty" hidden>Nothing waiting.</p>
+</section>
+
+<section id="library" role="tabpanel" aria-labelledby="tab-library" hidden>
+<div class="a-filters">
+<label class="search"><input type="search" id="lib-q" placeholder="Search" aria-label="Search the library" autocomplete="off"></label>
+<select id="lib-cat" aria-label="Category"><option value="">Every category</option></select>
+<select id="lib-from" aria-label="Source"><option value="">Every source</option></select>
+<div class="a-seg" role="group" aria-label="Show">
+<button type="button" data-show="listed" aria-pressed="true">Listed</button>
+<button type="button" data-show="bin" aria-pressed="false">Bin<span class="n" id="n-bin"></span></button>
+</div>
+</div>
+<div class="a-bar">
+<label class="a-check"><input type="checkbox" id="lib-all"> All shown</label>
+<span class="a-sel" id="lib-sel"></span>
+<button class="btn" id="delete" type="button" disabled>Delete</button>
+<button class="btn" id="restore" type="button" disabled hidden>Restore</button>
+<select id="move" aria-label="Move to category" disabled><option value="">Move to…</option></select>
+</div>
+<p class="a-note" id="bin-note" hidden>Deleted entries stay here for 30 days, then they are gone.</p>
+<ol class="a-list a-table" id="lib-list"></ol>
+<p class="empty" id="lib-empty" hidden>No matches.</p>
+</section>
+
+<section id="import" role="tabpanel" aria-labelledby="tab-import" hidden>
+<form class="a-find" id="find-form">
+<label for="links">GitHub links: a repository, a folder or one file, one per line</label>
+<textarea id="links" rows="3" spellcheck="false" placeholder="https://github.com/owner/repo"></textarea>
+<button class="btn btn-solid" type="submit">Find</button>
+</form>
+<div id="found"></div>
+<div class="a-bar" id="import-bar" hidden>
+<select id="import-cat" aria-label="Category for the imported entries"><option value="">Category…</option></select>
+<button class="btn btn-solid" id="import-go" type="button" disabled>Import</button>
+<span class="a-sel" id="import-sel"></span>
+</div>
+</section>
+</main>
+
+<div class="a-toast" id="toast" role="status" hidden><span id="toast-text"></span><button class="btn" id="undo" type="button" hidden>Undo</button><button class="a-x" id="toast-x" type="button" aria-label="Dismiss">×</button></div>
+</body>
+</html>

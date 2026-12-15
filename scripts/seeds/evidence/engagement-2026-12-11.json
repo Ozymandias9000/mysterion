@@ -1,0 +1,290 @@
+{
+ "generated_at": "2026-12-11T16:02:57.689988Z",
+ "query": "agent skills and prompts",
+ "source_status": {
+  "github": "partial"
+ },
+ "window_days": 30,
+ "results": [
+  {
+   "candidate_id": "https://github.com/coreyhaines31/marketingskills",
+   "cluster": 0,
+   "engagement": {
+    "open_issues": 25,
+    "stars": 65761
+   },
+   "published_at": "2026-12-11",
+   "relevance_score": 0.5423,
+   "source": "github",
+   "summary": "Project: coreyhaines31/marketingskills (66K stars, 25 open issues/PRs, JavaScript)\n  Marketing skills for Claude Code and AI agents. CRO, copywriting, SEO, analytics, and growth engineering.\n  README: # Marketing Skills for AI Agents\n\n[![Marketing Skills](https://marketing-skills.com/badge/badge.svg)](https://marketing-skills.com/?utm_source=github&utm_medium=readme&utm_campaign=readme-badges&utm_",
+   "title": "coreyhaines31/marketingskills (66K stars) - 25 open issues/PRs",
+   "url": "https://github.com/coreyhaines31/marketingskills"
+  },
+  {
+   "candidate_id": "https://github.com/ayghri/i-have-adhd",
+   "cluster": 8,
+   "engagement": {
+    "open_issues": 42,
+    "stars": 66067
+   },
+   "published_at": "2026-12-06",
+   "relevance_score": 0.5307,
+   "source": "github",
+   "summary": "Project: ayghri/i-have-adhd (66K stars, 42 open issues/PRs, Python)\n  A skill to stop your coding agent from burying the answer. ADHD-friendly output.\n  README: <p align=\"center\">\n  <img src=\"./logo.png\" alt=\"i-have-adhd\" width=\"140\" />\n</p>\n<p align=\"center\">\n  <strong align=\"center\">ADHD-friendly outputs. No ADHD diagnosis needed!</strong>\n</p>\n<p align=\"center\">\n  <a href=\"LICENSE\"><img src=\"ht",
+   "title": "ayghri/i-have-adhd (66K stars) - 42 open issues/PRs",
+   "url": "https://github.com/ayghri/i-have-adhd"
+  },
+  {
+   "candidate_id": "https://github.com/tt-a1i/archify",
+   "cluster": 1,
+   "engagement": {
+    "open_issues": 379,
+    "stars": 107796
+   },
+   "published_at": "2026-12-06",
+   "relevance_score": 0.5301,
+   "source": "github",
+   "summary": "Project: tt-a1i/archify (108K stars, 379 open issues/PRs, JavaScript)\n  Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent Skill for Claude Code, Codex, Curso\n  README: <p align=\"center\">\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"docs/assets/archify-lockup-da",
+   "title": "tt-a1i/archify (108K stars) - 379 open issues/PRs",
+   "url": "https://github.com/tt-a1i/archify"
+  },
+  {
+   "candidate_id": "https://github.com/addyosmani/agent-skills",
+   "cluster": 2,
+   "engagement": {
+    "open_issues": 117,
+    "stars": 124157
+   },
+   "published_at": "2026-12-03",
+   "relevance_score": 0.5235,
+   "source": "github",
+   "summary": "Project: addyosmani/agent-skills (124K stars, 117 open issues/PRs, JavaScript)\n  Production-grade engineering skills for AI coding agents.\n  README: # Agent Skills\n\n**Production-grade engineering skills for AI coding agents.**\n\nSkills encode the workflows, quality gates, and best practices that senior engineers use when building software. These ones are packaged so AI agents follow them consistent",
+   "title": "addyosmani/agent-skills (124K stars) - 117 open issues/PRs",
+   "url": "https://github.com/addyosmani/agent-skills"
+  },
+  {
+   "candidate_id": "https://github.com/JuliusBrussee/caveman",
+   "cluster": 3,
+   "engagement": {
+    "open_issues": 150,
+    "stars": 126172
+   },
+   "published_at": "2026-11-30",
+   "relevance_score": 0.5169,
+   "source": "github",
+   "summary": "Project: JuliusBrussee/caveman (126K stars, 150 open issues/PRs, Go)\n  why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.\n  README: <div align=\"center\">\n\n## New: Caveman Code. Free.\n\n**21% less than Codex per solved task on Terminal-Bench 4.** Same model on both sides.\n\n<table>\n<tr>\n<td align=\"center\"",
+   "title": "JuliusBrussee/caveman (126K stars) - 150 open issues/PRs",
+   "url": "https://github.com/JuliusBrussee/caveman"
+  },
+  {
+   "candidate_id": "https://github.com/obsidianmd/obsidian-skills",
+   "cluster": 9,
+   "engagement": {
+    "open_issues": 11,
+    "stars": 58092
+   },
+   "published_at": "2026-11-25",
+   "relevance_score": 0.5063,
+   "source": "github",
+   "summary": "Project: obsidianmd/obsidian-skills (58K stars, 11 open issues/PRs, Shell)\n  Teach your agent to use Obsidian and open formats including Markdown, Bases, JSON Canvas.\n  README: Agent Skills for use with Obsidian.\n\nThese skills follow the [Agent Skills specification](https://agentskills.io/specification), so they work with any agent that supports skills, including Claude Code, Claude, ChatGPT, Anti",
+   "title": "obsidianmd/obsidian-skills (58K stars) - 11 open issues/PRs",
+   "url": "https://github.com/obsidianmd/obsidian-skills"
+  },
+  {
+   "candidate_id": "https://github.com/blader/humanizer",
+   "cluster": 4,
+   "engagement": {
+    "open_issues": 22,
+    "stars": 79474
+   },
+   "published_at": "2026-12-11",
+   "relevance_score": 0.4888,
+   "source": "github",
+   "summary": "Project: blader/humanizer (79K stars, 22 open issues/PRs, Python)\n  Agent skill that removes signs of AI-generated writing from text\n  README: # Humanizer\n\nsponsored by [cfo.ai](https://cfo.ai/?utm_source=github&utm_medium=sponsorship&utm_campaign=humanizer)\n\n[![GitHub stars](https://img.shields.io/github/stars/blader/humanizer?style=flat)](https://github.com/blader/humanizer/stargazers) [![skills",
+   "title": "blader/humanizer (79K stars) - 22 open issues/PRs",
+   "url": "https://github.com/blader/humanizer"
+  },
+  {
+   "candidate_id": "https://github.com/DietrichGebert/ponytail",
+   "cluster": 5,
+   "engagement": {
+    "open_issues": 341,
+    "stars": 209047
+   },
+   "published_at": "2026-12-11",
+   "relevance_score": 0.4882,
+   "source": "github",
+   "summary": "Project: DietrichGebert/ponytail (209K stars, 341 open issues/PRs, JavaScript)\n  Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.\n  README: <p align=\"center\">\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"assets/logo-dark.png\">\n    <img src=\"assets/logo.png\" width=\"220\" alt=\"Ponytail, the lazy senior dev\">\n  </pict",
+   "title": "DietrichGebert/ponytail (209K stars) - 341 open issues/PRs",
+   "url": "https://github.com/DietrichGebert/ponytail"
+  },
+  {
+   "candidate_id": "https://github.com/anthropics/skills",
+   "cluster": 10,
+   "engagement": {
+    "open_issues": 1628,
+    "stars": 207021
+   },
+   "published_at": "2026-12-11",
+   "relevance_score": 0.4877,
+   "source": "github",
+   "summary": "Project: anthropics/skills (207K stars, 1628 open issues/PRs, Python)\n  Public repository for Agent Skills\n  README: > **Note:** This repository contains Anthropic's implementation of skills for Claude. For information about the Agent Skills standard, see [agentskills.io](http://agentskills.io).\n\n[![skills.sh](https://skills.sh/b/anthropics/skills)](https://skills.sh/anthropics/skills)\n  Top featu",
+   "title": "anthropics/skills (207K stars) - 1628 open issues/PRs",
+   "url": "https://github.com/anthropics/skills"
+  },
+  {
+   "candidate_id": "https://github.com/cloudflare/security-audit-skill",
+   "cluster": 6,
+   "engagement": {
+    "open_issues": 161,
+    "stars": 84726
+   },
+   "published_at": "2026-12-11",
+   "relevance_score": 0.4872,
+   "source": "github",
+   "summary": "Project: cloudflare/security-audit-skill (85K stars, 161 open issues/PRs, JavaScript)\n  A coding-agent skill for multi-phase security audits with independently verified, machine-readable findings\n  README: # security-audit\n\nA coding-agent skill that turns your agent into a security auditor. It audits a whole codebase, reviews each change in CI against the result of that audit, and can go deeper wi",
+   "title": "cloudflare/security-audit-skill (85K stars) - 161 open issues/PRs",
+   "url": "https://github.com/cloudflare/security-audit-skill"
+  },
+  {
+   "candidate_id": "https://github.com/multica-ai/andrej-karpathy-skills",
+   "cluster": 7,
+   "engagement": {
+    "open_issues": 140,
+    "stars": 240043
+   },
+   "published_at": "2026-12-11",
+   "relevance_score": 0.4858,
+   "source": "github",
+   "summary": "Project: multica-ai/andrej-karpathy-skills (240K stars, 140 open issues/PRs)\n  A single CLAUDE.md file to improve Claude Code behavior, derived from Andrej Karpathy's observations on LLM coding pitfalls.\n  README: # Karpathy-Inspired Claude Code Guidelines\n\n> Check out my new project [Multica](https://github.com/multica-ai/multica) \u2014 an open-source platform for running and managing coding agents w",
+   "title": "multica-ai/andrej-karpathy-skills (240K stars) - 140 open issues/PRs",
+   "url": "https://github.com/multica-ai/andrej-karpathy-skills"
+  },
+  {
+   "candidate_id": "https://github.com/K-Dense-AI/scientific-agent-skills",
+   "cluster": 11,
+   "engagement": {
+    "open_issues": 107,
+    "stars": 60269
+   },
+   "published_at": "2026-12-11",
+   "relevance_score": 0.4853,
+   "source": "github",
+   "summary": "Project: K-Dense-AI/scientific-agent-skills (60K stars, 107 open issues/PRs, Python)\n  Turn any AI agent into an AI Scientist. The #1 Agent Skills library for science, used by 250,000+ scientists worldwide. 177 ready-to-use validated skills plus 100+ scientific databases covering biolog\n  README: # Scientific Agent Skills\n\n[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICE",
+   "title": "K-Dense-AI/scientific-agent-skills (60K stars) - 107 open issues/PRs",
+   "url": "https://github.com/K-Dense-AI/scientific-agent-skills"
+  },
+  {
+   "candidate_id": "https://github.com/Leonxlnx/taste-skill",
+   "cluster": 12,
+   "engagement": {
+    "open_issues": 37,
+    "stars": 128237
+   },
+   "published_at": "2026-12-11",
+   "relevance_score": 0.4845,
+   "source": "github",
+   "summary": "Project: Leonxlnx/taste-skill (128K stars, 37 open issues/PRs, JavaScript)\n  Agent skills that give coding agents taste: art direction, reference images and a browser check instead of generic AI pages\n  README: <p align=\"center\">\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"assets/taste-skill-wordmark-dark.png\" />\n    <img src=\"assets/taste-skill-wordmark.png\" alt=\"Taste Sk",
+   "title": "Leonxlnx/taste-skill (128K stars) - 37 open issues/PRs",
+   "url": "https://github.com/Leonxlnx/taste-skill"
+  },
+  {
+   "candidate_id": "https://github.com/mattpocock/skills",
+   "cluster": 13,
+   "engagement": {
+    "open_issues": 232,
+    "stars": 344876
+   },
+   "published_at": "2026-12-11",
+   "relevance_score": 0.4841,
+   "source": "github",
+   "summary": "Project: mattpocock/skills (345K stars, 232 open issues/PRs, Shell)\n  Skills for Real Engineers. Straight from my .agents directory.\n  README: <p>\n  <a href=\"https://www.aihero.dev/s/skills-newsletter\">\n    <picture>\n      <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://res.cloudinary.com/total-typescript/image/upload/v1777382277/skills-repo-dark_2x.png\">\n      <source media=\"(prefers",
+   "title": "mattpocock/skills (345K stars) - 232 open issues/PRs",
+   "url": "https://github.com/mattpocock/skills"
+  },
+  {
+   "candidate_id": "https://github.com/obra/superpowers",
+   "cluster": 14,
+   "engagement": {
+    "open_issues": 233,
+    "stars": 336316
+   },
+   "published_at": "2026-12-11",
+   "relevance_score": 0.4836,
+   "source": "github",
+   "summary": "Project: obra/superpowers (336K stars, 233 open issues/PRs, Shell)\n  An agentic skills framework & software development methodology that works.\n  README: # Superpowers\n\nSuperpowers is a complete software development methodology for your coding agents, built on top of a set of composable skills and some initial instructions that make sure your agent uses them.\n\n## Table of Contents\n  Latest release",
+   "title": "obra/superpowers (336K stars) - 233 open issues/PRs",
+   "url": "https://github.com/obra/superpowers"
+  },
+  {
+   "candidate_id": "https://github.com/wshobson/agents",
+   "cluster": 15,
+   "engagement": {
+    "open_issues": 17,
+    "stars": 43455
+   },
+   "published_at": "2026-12-11",
+   "relevance_score": 0.4832,
+   "source": "github",
+   "summary": "Project: wshobson/agents (43K stars, 17 open issues/PRs, Python)\n  Plugins, agents, skills, and commands for Claude Code, Codex CLI, Cursor, OpenCode, Antigravity CLI, GitHub Copilot, and Pi, written once in Markdown and adapted to each tool by generators with valida\n  README: # Plugins, agents, and skills for AI coding tools\n\n<a id=\"agentic-plugin-marketplace\"></a>\n<a id=\"claude-code-plugins-agen",
+   "title": "wshobson/agents (43K stars) - 17 open issues/PRs",
+   "url": "https://github.com/wshobson/agents"
+  },
+  {
+   "candidate_id": "https://github.com/danielmiessler/Fabric",
+   "cluster": 16,
+   "engagement": {
+    "open_issues": 26,
+    "stars": 44899
+   },
+   "published_at": "2026-12-11",
+   "relevance_score": 0.193,
+   "source": "github",
+   "summary": "Project: danielmiessler/Fabric (45K stars, 26 open issues/PRs, Go)\n  Fabric is an open-source framework for augmenting humans using AI. It provides a modular system for solving specific problems using a crowdsourced set of AI prompts that can be used anywhere.\n  README: <div align=\"center\">\n    <a href=\"https://go.warp.dev/fabric\" target=\"_blank\">\n        <sup>Special thanks to:</sup>\n        <br>",
+   "title": "danielmiessler/Fabric (45K stars) - 26 open issues/PRs",
+   "url": "https://github.com/danielmiessler/Fabric"
+  },
+  {
+   "candidate_id": "https://github.com/JushBJJ/Mr.-Ranedeer-AI-Tutor",
+   "cluster": 17,
+   "engagement": {
+    "open_issues": 17,
+    "stars": 29524
+   },
+   "published_at": "2026-12-11",
+   "relevance_score": 0.1367,
+   "source": "github",
+   "summary": "Project: JushBJJ/Mr.-Ranedeer-AI-Tutor (30K stars, 17 open issues/PRs)\n  A GPT-4 AI Tutor Prompt for customizable personalized learning experiences.\n  README: # DISCONTINUED\n\n# Mr. Ranedeer: Your personalized AI Tutor!\n\nUnlock the potential of GPT-4 with Mr. Ranedeer AI Tutor, a customizable prompt that delivers personalized learning experiences for users with diverse needs and interests.\n\n**Share",
+   "title": "JushBJJ/Mr.-Ranedeer-AI-Tutor (30K stars) - 17 open issues/PRs",
+   "url": "https://github.com/JushBJJ/Mr.-Ranedeer-AI-Tutor"
+  },
+  {
+   "candidate_id": "https://github.com/hexiecs/talk-normal",
+   "cluster": 18,
+   "engagement": {
+    "open_issues": 3,
+    "stars": 1900
+   },
+   "published_at": "2026-12-11",
+   "relevance_score": 0.1362,
+   "source": "github",
+   "summary": "Project: hexiecs/talk-normal (1.9K stars, 3 open issues/PRs, Shell)\n  Make any LLM talk like a normal person. A system prompt that removes AI slop.\n  README: # talk-normal\n\nEnglish | [\u4e2d\u6587](README_CN.md)\n\nMake any LLM talk like a normal person. No filler, no fluff, just the answer.\n\nContributions welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) and open a rule suggestion in [Issues](https://github.co",
+   "title": "hexiecs/talk-normal (1.9K stars) - 3 open issues/PRs",
+   "url": "https://github.com/hexiecs/talk-normal"
+  },
+  {
+   "candidate_id": "https://github.com/Nutlope/hallmark",
+   "cluster": 19,
+   "engagement": {
+    "open_issues": 89,
+    "stars": 69444
+   },
+   "published_at": "2026-12-11",
+   "relevance_score": 0.1349,
+   "source": "github",
+   "summary": "Project: Nutlope/hallmark (69K stars, 89 open issues/PRs, CSS)\n  Anti-AI-slop design skill for Claude Code, Cursor, and Codex.\n  README: # Hallmark\n\n**A design skill for Claude Code, Codex, Cursor and OpenCode that refuses to look AI-generated.**\n\n[usehallmark.com](https://www.usehallmark.com) &nbsp;\u00b7&nbsp; fifty themes &nbsp;\u00b7&nbsp; custom on request &nbsp;\u00b7&nbsp; redesign and audit by name\n\nMade",
+   "title": "Nutlope/hallmark (69K stars) - 89 open issues/PRs",
+   "url": "https://github.com/Nutlope/hallmark"
+  }
+ ]
+}

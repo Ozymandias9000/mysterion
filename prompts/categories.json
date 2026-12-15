@@ -1,0 +1,14 @@
+[
+  {"id": "coding", "name": "Coding", "blurb": "Writing and changing code"},
+  {"id": "debugging", "name": "Debugging", "blurb": "Finding and fixing what is broken"},
+  {"id": "review", "name": "Review", "blurb": "Reviewing code, plans and changes"},
+  {"id": "testing", "name": "Testing", "blurb": "Tests, verification and QA"},
+  {"id": "planning", "name": "Planning", "blurb": "Specs, plans and architecture"},
+  {"id": "agents", "name": "Agents", "blurb": "Agent workflows, skills and orchestration"},
+  {"id": "writing", "name": "Writing", "blurb": "Prose, docs and editing"},
+  {"id": "research", "name": "Research", "blurb": "Finding, reading and summarising sources"},
+  {"id": "design", "name": "Design", "blurb": "UI, UX and visual work"},
+  {"id": "data", "name": "Data", "blurb": "Analysis, SQL and spreadsheets"},
+  {"id": "learning", "name": "Learning", "blurb": "Teaching, explaining and studying"},
+  {"id": "thinking", "name": "Thinking", "blurb": "Reasoning, decisions and critique"}
+]

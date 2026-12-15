@@ -1,0 +1,40 @@
+{
+ "generated_at": "2026-12-11T19:32:00Z",
+ "query": "GitHub API repo lookup for owner-named sources",
+ "source_status": {
+  "github": "ok"
+ },
+ "window_days": 30,
+ "results": [
+  {
+   "candidate_id": "https://github.com/DannyMac180/skills",
+   "url": "https://github.com/DannyMac180/skills",
+   "source": "github",
+   "published_at": "2026-12-11",
+   "engagement": {
+    "stars": 1090,
+    "open_issues": 3
+   }
+  },
+  {
+   "candidate_id": "https://github.com/janestreet/agent_skills",
+   "url": "https://github.com/janestreet/agent_skills",
+   "source": "github",
+   "published_at": "2026-12-11",
+   "engagement": {
+    "stars": 18337,
+    "open_issues": 5
+   }
+  },
+  {
+   "candidate_id": "https://github.com/emilkowalski/skills",
+   "url": "https://github.com/emilkowalski/skills",
+   "source": "github",
+   "published_at": "2026-12-11",
+   "engagement": {
+    "stars": 64719,
+    "open_issues": 6
+   }
+  }
+ ]
+}

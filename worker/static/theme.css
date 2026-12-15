@@ -1,0 +1,115 @@
+/* The look: mezzotint. Plates that come out of the dark; Cinzel capitals over EB Garamond,
+   one warm ink on near-black (dark) or on bone paper (light). base.css holds the layout. */
+@font-face { font-family: "Cinzel"; src: url(/assets/fonts/cinzel-latin.woff2) format("woff2"); font-weight: 400 900; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Cinzel"; src: url(/assets/fonts/cinzel-latin-ext.woff2) format("woff2"); font-weight: 400 900; font-display: swap; unicode-range: U+0100-024F, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "EB Garamond"; src: url(/assets/fonts/eb-garamond-latin.woff2) format("woff2"); font-weight: 400 800; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "EB Garamond"; src: url(/assets/fonts/eb-garamond-latin-ext.woff2) format("woff2"); font-weight: 400 800; font-display: swap; unicode-range: U+0100-024F, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "EB Garamond"; src: url(/assets/fonts/eb-garamond-italic-latin.woff2) format("woff2"); font-weight: 400 800; font-style: italic; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+FEFF, U+FFFD; }
+@font-face { font-family: "EB Garamond"; src: url(/assets/fonts/eb-garamond-italic-latin-ext.woff2) format("woff2"); font-weight: 400 800; font-style: italic; font-display: swap; unicode-range: U+0100-024F, U+1E00-1EFF; }
+@font-face { font-family: "JetBrains Mono"; src: url(/assets/fonts/jetbrains-mono-latin.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+
+:root {
+  --ground: #0C0B0A; --ink: #CFC9BE; --text: #D9D3C8; --mute: #989185; --rule: rgba(207,201,190,.22);
+  --edge: rgba(207,201,190,.5); --panel: #141311; --accent: #C4BEB3; --on-accent: #12100E; --glow: rgba(222,214,198,.22);
+  --caps: "Cinzel", "Trajan Pro", Georgia, serif;
+  --serif: "EB Garamond", Garamond, Georgia, serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --ground: #E6E1D6; --ink: #1D1A16; --text: #24201B; --mute: #5A544A; --rule: rgba(29,26,22,.26);
+    --edge: rgba(29,26,22,.6); --panel: #DAD4C8; --accent: #1D1A16; --on-accent: #E6E1D6; --glow: rgba(29,26,22,.14);
+  }
+}
+html { background: var(--ground); color: var(--ink); scrollbar-color: var(--mute) var(--ground); }
+body { font-family: var(--serif); font-size: 1.125rem; line-height: 1.5; background: var(--ground); color: var(--ink); }
+::selection { background: var(--accent); color: var(--on-accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+input, textarea, select { caret-color: var(--accent); }
+.grain { opacity: .2; mix-blend-mode: soft-light; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.1 -.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+/* small capitals with wide tracking, used for every label and control */
+.logo, .btn, .cats button, .r-meta, .rank, .row-title, .r-title, .vote-big .l, .form label { font-family: var(--caps); text-transform: uppercase; }
+.logo { font-size: 1rem; letter-spacing: .44em; }
+.top { border-bottom: 1px solid var(--rule); }
+.search { border-bottom: 1px solid var(--edge); padding: 8px 2px; font-size: 1.1rem; }
+.search input::placeholder { color: var(--mute); opacity: 1; }
+.search:focus-within { outline: 2px solid var(--accent); outline-offset: 3px; }
+.btn { font-size: .72rem; letter-spacing: .28em; border: 1px solid var(--edge); background: transparent; color: var(--ink); padding: 14px 22px; transition: background .25s, color .25s; }
+.btn:hover { background: var(--accent); color: var(--on-accent); }
+.btn-solid { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.btn-solid:hover { background: transparent; color: var(--ink); }
+
+.cats { border-right: 1px solid var(--rule); }
+.cats button { font-size: .66rem; letter-spacing: .3em; color: var(--mute); }
+.cats button[aria-pressed="true"] { color: var(--ink); }
+.cats button[aria-pressed="true"] .dot { background: var(--ink); }
+.cats button:hover { color: var(--ink); }
+
+.row a { border: 1px solid var(--rule); transition: border-color .2s, background .2s; }
+.row a:hover { border-color: var(--edge); }
+.row.is-sel a { background: var(--panel); border-color: var(--edge); }
+.rank { font-size: .74rem; letter-spacing: .08em; color: var(--mute); }
+.thumb { color: var(--mute); }
+.row.is-sel .thumb, .row a:hover .thumb { color: var(--ink); }
+.row-title { font-size: .8rem; letter-spacing: .13em; line-height: 1.45; }
+.row-cat { font-style: italic; font-size: 1rem; color: var(--mute); }
+.count { font-size: 1.05rem; color: var(--mute); }
+.row.is-sel .count { color: var(--ink); }
+
+.read { border-left: 1px solid var(--rule); }
+.r-title { font-weight: 400; font-size: clamp(1.6rem, 2.7vw, 2.4rem); line-height: 1.2; letter-spacing: .08em; text-wrap: balance; }
+.r-meta { margin-top: 14px; font-size: .66rem; letter-spacing: .24em; color: var(--mute); line-height: 2; }
+.r-meta a { text-decoration: none; border-bottom: 1px solid var(--rule); }
+.r-meta a:hover { color: var(--ink); border-color: var(--edge); }
+.r-meta .sep { margin: 0 .7em; opacity: .6; }
+.plate { background: radial-gradient(circle at 46% 38%, var(--glow), transparent 66%); }
+.big { filter: drop-shadow(0 0 10px var(--glow)); -webkit-mask-image: radial-gradient(circle at 46% 38%, #000 18%, rgba(0,0,0,.25) 80%); mask-image: radial-gradient(circle at 46% 38%, #000 18%, rgba(0,0,0,.25) 80%); animation: reveal 1.3s cubic-bezier(.16,1,.3,1); }
+@keyframes reveal { from { opacity: 0; filter: blur(14px); transform: scale(1.06); } }
+.r-sum { margin-top: 26px; font-style: italic; font-size: 1.3rem; line-height: 1.45; color: var(--text); padding-bottom: 26px; border-bottom: 1px solid var(--rule); }
+.read > p:not(.r-sum) { margin-top: 28px; }
+.body { margin-top: 32px; padding-top: 28px; border-top: 1px solid var(--rule); color: var(--text); font-size: 1.2rem; line-height: 1.55; }
+.body h1, .body h2, .body h3, .body h4 { font-family: var(--caps); font-weight: 400; text-transform: uppercase; letter-spacing: .14em; line-height: 1.35; }
+.body h1 { font-size: 1.15rem; } .body h2 { font-size: 1rem; margin-top: 1.8em; } .body h3, .body h4 { font-size: .85rem; margin-top: 1.5em; }
+.body code { font-family: var(--mono); font-size: .8em; }
+.body pre { background: var(--panel); border: 1px solid var(--rule); padding: 14px 16px; font-size: 1rem; line-height: 1.45; }
+.body blockquote { margin-left: 0; padding-left: 18px; border-left: 1px solid var(--edge); font-style: italic; }
+.body hr { border: 0; border-top: 1px solid var(--rule); }
+.body table { border-collapse: collapse; font-size: 1rem; }
+.body th, .body td { border: 1px solid var(--rule); padding: 6px 10px; text-align: left; vertical-align: top; }
+.body a { text-decoration-color: var(--edge); }
+.cmd { border: 1px solid var(--rule); background: var(--panel); padding: 6px 8px 6px 10px; }
+.cmd code { font-family: var(--mono); font-size: .82rem; padding: 0; }
+.cli-tag { font-family: var(--caps); text-transform: uppercase; font-size: .62rem; letter-spacing: .18em; color: var(--mute); border-right: 1px solid var(--rule); padding: 2px 10px 2px 2px; transition: color .2s; }
+.cli-tag:hover { color: var(--ink); }
+.r-act { margin-top: 24px; }
+.r-note, .r-why, .vote-status { margin-top: 12px; color: var(--mute); font-style: italic; }
+.r-note.is-stale { color: var(--ink); }
+.r-why a, .r-note a { color: inherit; }
+.vote-status:empty, #turnstile:empty { display: none; }
+.vote-big { font-size: .74rem; letter-spacing: .26em; background: var(--accent); color: var(--on-accent); border: 1px solid var(--accent); padding: 14px 22px; }
+.vote-big .n { font-family: var(--serif); font-size: 1.5rem; letter-spacing: .02em; font-variant-numeric: tabular-nums; }
+.vote-big:disabled { cursor: default; }
+.vote-big.is-voted { background: transparent; color: var(--ink); border-color: var(--edge); }
+.vote-status, .form-status, .empty { font-style: italic; color: var(--mute); }
+
+.form label { font-size: .68rem; letter-spacing: .26em; color: var(--mute); }
+.form input, .form select, .form textarea { font-family: var(--serif); font-size: 1.15rem; text-transform: none; letter-spacing: normal; color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid var(--edge); padding: 8px 2px; border-radius: 0; }
+.form select option { background: var(--ground); }
+.form textarea { font-family: var(--mono); font-size: .95rem; border: 1px solid var(--edge); padding: 12px; }
+.form .r-title { margin-bottom: 8px; }
+.form .btn { justify-self: start; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+.r-meta .f { white-space: nowrap; }
+@media (max-width: 760px) {
+  .btn { padding: 11px 14px; letter-spacing: .2em; }
+  .logo { letter-spacing: .32em; }
+}
+.r-act > * { margin: 0; }
+.r-title { scroll-margin-top: 18px; }
+.scope button { border-bottom: 1px solid transparent; font-family: var(--caps); font-size: .74rem; letter-spacing: .24em; text-transform: uppercase; color: var(--mute); }
+.scope button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+.scope .n { font-family: var(--mono); font-size: .72rem; letter-spacing: 0; color: var(--mute); }
+.net { margin: 0 0 14px; color: var(--mute); font-style: italic; }
+.cmd select { background: var(--ground); color: var(--ink); border: 1px solid var(--rule); padding: 8px 10px; font-family: var(--mono); font-size: .85rem; }

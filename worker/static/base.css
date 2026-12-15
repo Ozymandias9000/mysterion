@@ -1,0 +1,83 @@
+/* Layout and structure only. Colours, type and decoration live in theme.css. */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scrollbar-gutter: stable; }
+body, h1, p, ol, figure { margin: 0; }
+body { min-height: 100dvh; overflow-wrap: anywhere; }
+ol { list-style: none; padding: 0; }
+button { font: inherit; color: inherit; cursor: pointer; }
+a { color: inherit; }
+.ic { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.grain { position: fixed; inset: 0; pointer-events: none; z-index: 40; }
+
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding: 22px 40px; }
+.logo { display: inline-flex; align-items: center; gap: 16px; text-decoration: none; }
+.mark { width: 36px; height: 36px; }
+.tools { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.search { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.search input { font: inherit; color: inherit; background: none; border: 0; outline: 0; width: 11rem; min-width: 0; padding: 0; }
+.search input::-webkit-search-cancel-button { display: none; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; text-decoration: none; }
+
+/* Three columns: categories, the ranked list, the open prompt. */
+.grid { display: grid; grid-template-columns: auto minmax(0, 5fr) minmax(0, 8fr); align-items: start; }
+.cats { position: sticky; top: 0; display: grid; gap: 2px; align-content: start; padding: 28px 24px 28px 40px; }
+.cats button { display: flex; align-items: center; gap: 10px; border: 0; background: none; padding: 7px 0; text-align: left; }
+.dot { width: 5px; height: 5px; transform: rotate(45deg); flex: none; }
+.list { padding: 28px 28px 48px; min-width: 0; position: sticky; top: 0; max-height: 100dvh; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
+.rows { display: grid; gap: 10px; }
+.row[hidden] { display: none; }
+.row a { display: grid; grid-template-columns: 2.4ch 40px minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 10px 14px; text-decoration: none; }
+.rank { text-align: right; font-variant-numeric: tabular-nums; }
+.thumb { width: 40px; height: 40px; }
+.row-text { display: grid; gap: 2px; min-width: 0; }
+.count { display: inline-flex; align-items: center; gap: 4px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.count .ic { width: 14px; height: 14px; }
+.read { padding: 40px clamp(20px, 4vw, 60px) 64px; min-width: 0; min-height: calc(100dvh - 93px); }
+.r-head { display: grid; grid-template-columns: minmax(0, 1fr) clamp(96px, 14vw, 180px); gap: 24px; align-items: start; }
+.plate { aspect-ratio: 1; display: grid; place-items: center; }
+.big { width: 86%; height: 86%; }
+.r-sum, .body, .r-act { max-width: 68ch; }
+.body > * + * { margin-top: 1em; }
+.body pre { overflow-x: auto; max-width: 100%; }
+.body table { display: block; overflow-x: auto; max-width: 100%; }
+.body img { max-width: 100%; }
+.cmd { display: flex; flex-wrap: nowrap; align-items: center; gap: 10px; max-width: 100%; }
+.cmd code { min-width: 0; overflow-x: auto; white-space: nowrap; }
+.cmd .btn { flex: none; padding: 8px 14px; }
+.cli-tag { display: inline-flex; align-items: center; gap: 5px; text-decoration: none; white-space: nowrap; flex: none; }
+.cli-tag .ic { width: 14px; height: 14px; }
+.cli-install { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 12px; }
+.cli-install pre { margin: 0; }
+.r-act { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; }
+.vote-big { display: inline-flex; align-items: center; gap: 12px; }
+.vote-status:empty, .form-status:empty { display: none; }
+
+.solo { max-width: 44rem; margin: 0 auto; padding: 32px 20px 64px; }
+.form { display: grid; gap: 18px; }
+.form label { display: grid; gap: 6px; }
+.form input, .form select, .form textarea { width: 100%; font: inherit; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+
+@media (max-width: 1000px) {
+  .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
+  .list { position: static; max-height: none; overflow: visible; }
+  .cats { grid-column: 1 / -1; position: static; display: flex; flex-wrap: wrap; column-gap: 18px; padding: 8px 40px 0; }
+}
+@media (max-width: 760px) {
+  .top { padding: 18px 20px; }
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .cats { padding: 8px 20px 0; }
+  .list { padding: 20px; }
+  .page-prompt .read { order: -1; }
+  .page-prompt .cats { order: 0; }
+  .read { padding: 28px 20px 48px; }
+  .r-head { grid-template-columns: minmax(0, 1fr) 72px; }
+  .search input { width: 7rem; }
+  .pair { grid-template-columns: 1fr; }
+}
+/* Local page (mysterion web): the switch between My library and the Public library. */
+.scope { display: flex; gap: 0 28px; margin-right: auto; margin-left: 24px; }
+.scope button { display: inline-flex; align-items: baseline; gap: 9px; border: 0; background: none; padding: 10px 0 8px; cursor: pointer; }
+.cmd select { font: inherit; }
+/* On a phone the home page is the list alone; a prompt opens on its own page. */
+@media (max-width: 760px) { .page-index .read { display: none; } }

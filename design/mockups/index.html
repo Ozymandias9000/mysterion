@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en" data-dir="mezzo" data-surface="web" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Mysterion mockup</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<nav class="bar" aria-label="Mockup options">
+  <div class="pill" data-group="surface" role="group" aria-label="Screen">
+    <button data-v="web">Public page</button>
+    <button data-v="local">Local page</button>
+    <button data-v="tui">Terminal</button>
+  </div>
+  <div class="pill" data-group="theme" role="group" aria-label="Theme">
+    <button data-v="light">Light</button>
+    <button data-v="dark">Dark</button>
+  </div>
+</nav>
+<div id="app"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="data.js"></script>
+<script src="md.js"></script>
+<script src="tui.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
