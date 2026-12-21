@@ -708,7 +708,7 @@ func (m *model) startAdd() {
 		return t
 	}
 	m.fields = []textinput.Model{mk(""), mk(""), mk(""), mk("https://")}
-	m.fields[2].SetValue(currentUser())
+	m.fields[2].Placeholder = currentUser()
 	m.body = textarea.New()
 	m.body.Placeholder = "Paste the prompt here"
 	m.body.SetWidth(max(20, m.w-4))
@@ -744,8 +744,12 @@ func (m *model) updateAdd(k tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 		return m, m.focusAdd()
 	case "ctrl+s":
 		cats := library.Categories()
+		cat := ""
+		if m.addCat > 0 {
+			cat = string(cats[m.addCat-1].ID)
+		}
 		e, err := m.a.Add(app.NewEntry{Title: m.fields[0].Value(), Summary: m.fields[1].Value(), Author: m.fields[2].Value(), Source: m.fields[3].Value(),
-			Category: string(cats[m.addCat].ID), Kind: "prompt", Body: m.body.Value()})
+			Category: cat, Body: m.body.Value()})
 		if err != nil {
 			m.say(err, "")
 			return m, nil
@@ -759,7 +763,7 @@ func (m *model) updateAdd(k tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 		return m, nil
 	}
 	if m.focus == 4 {
-		n := len(library.Categories())
+		n := len(library.Categories()) + 1
 		switch k.String() {
 		case "left", "h", "up":
 			m.addCat = (m.addCat + n - 1) % n
@@ -1019,10 +1023,14 @@ func (m *model) viewAdd() string {
 	if m.focus == 4 {
 		cl = theme.Focused.Render(fmt.Sprintf(" %-9s", "category"))
 	}
-	b.WriteString(cl + " ◀ " + theme.Row.Render(string(library.Categories()[m.addCat].ID)) + " ▶\n\n")
-	bl := theme.Label.Render(" prompt")
+	cat := "auto"
+	if m.addCat > 0 {
+		cat = string(library.Categories()[m.addCat-1].ID)
+	}
+	b.WriteString(cl + " ◀ " + theme.Row.Render(cat) + " ▶\n\n")
+	bl := theme.Label.Render(" text")
 	if m.focus == 5 {
-		bl = theme.Focused.Render(" prompt")
+		bl = theme.Focused.Render(" text")
 	}
 	b.WriteString(bl + "\n" + m.body.View() + "\n")
 	b.WriteString(m.footer(keys(m.w-2, "tab", "next field", "←→", "category", "ctrl+s", "save", "esc", "cancel")))

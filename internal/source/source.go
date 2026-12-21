@@ -46,6 +46,34 @@ func RawURL(link string) string {
 	return link
 }
 
+// Canonical identifies a source regardless of the GitHub ref or commit in its link, so
+// blob/HEAD, blob/main and blob/<sha> versions of the same file compare equal.
+func Canonical(link string) string {
+	link = strings.TrimSpace(link)
+	if link == "" {
+		return ""
+	}
+	u, err := url.Parse(link)
+	if err != nil {
+		return link
+	}
+	host := strings.ToLower(u.Host)
+	parts := strings.Split(strings.Trim(u.Path, "/"), "/")
+	switch host {
+	case "github.com":
+		if len(parts) >= 5 && (parts[2] == "blob" || parts[2] == "raw") {
+			parts = append(parts[:2], parts[4:]...)
+		}
+		return host + "/" + strings.Join(parts, "/")
+	case "raw.githubusercontent.com":
+		if len(parts) >= 4 {
+			return "github.com/" + strings.Join(append(parts[:2], parts[3:]...), "/")
+		}
+		return host + "/" + strings.Join(parts, "/")
+	}
+	return host + "/" + strings.Join(parts, "/")
+}
+
 // Fetch reads link with a timeout and size cap. Redirects must stay on https.
 func Fetch(ctx context.Context, link string, now time.Time) (Read, error) {
 	if !library.IsFollowableURL(link) {

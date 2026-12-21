@@ -49,7 +49,9 @@ type Failure struct {
 
 func (f *Failure) Error() string { return f.Msg }
 
-func Fail(c Code, format string, a ...any) *Failure { return &Failure{Code: c, Msg: fmt.Sprintf(format, a...)} }
+func Fail(c Code, format string, a ...any) *Failure {
+	return &Failure{Code: c, Msg: fmt.Sprintf(format, a...)}
+}
 
 func FailSuggest(c Code, suggestions []string, format string, a ...any) *Failure {
 	return &Failure{Code: c, Msg: fmt.Sprintf(format, a...), Suggestions: suggestions}
@@ -229,14 +231,14 @@ type StatsRow struct {
 
 // StatsResult summarizes recorded `use` pulls.
 type StatsResult struct {
-	Total       int              `json:"total"`
-	Unique      int              `json:"unique"`
-	RouterUses  int              `json:"router_uses"`
-	BBUses      int              `json:"bb_uses,omitempty"`
-	ManualUses  int              `json:"manual_uses"`
-	Rows        []StatsRow       `json:"entries"`
-	Recent      []state.UseEvent `json:"recent"`
-	Unused      []string         `json:"unused,omitempty"`
+	Total      int              `json:"total"`
+	Unique     int              `json:"unique"`
+	RouterUses int              `json:"router_uses"`
+	BBUses     int              `json:"bb_uses,omitempty"`
+	ManualUses int              `json:"manual_uses"`
+	Rows       []StatsRow       `json:"entries"`
+	Recent     []state.UseEvent `json:"recent"`
+	Unused     []string         `json:"unused,omitempty"`
 }
 
 // Stats returns usage counts and recent pulls at or after since (zero = all time).
@@ -398,22 +400,63 @@ type NewEntry struct {
 }
 
 // Add validates and writes a contributed entry. Validation goes through the same decoder
-// that loads files, so an added entry can always be read back.
+// that loads files, so an added entry can always be read back. Fields left empty are inferred
+// from the link and text, and an entry duplicating one already in the library is refused.
 func (a *App) Add(n NewEntry) (library.Entry, error) {
 	n.Source = strings.TrimSpace(n.Source)
 	var text library.Text = library.Pasted{}
+	var r source.Read
+	var kindHint library.Kind
 	if strings.TrimSpace(n.Body) == "" && n.Source != "" {
-		r, err := source.Fetch(context.Background(), n.Source, time.Now())
+		var err error
+		r, err = source.Fetch(context.Background(), n.Source, time.Now())
 		if err != nil {
 			return library.Entry{}, readFailure(n.Source, err)
 		}
 		n.Body, text = r.Body, library.Followed{Hash: r.Hash, ReadAt: r.At}
+		kindHint = inferKind(n.Source, n.Body)
+		if r.Name != "" || r.Description != "" {
+			kindHint = library.KindSkill
+		}
+	} else {
+		kindHint = inferKind(n.Source, n.Body)
+		if strings.HasPrefix(n.Body, "---\n") {
+			if p, err := source.Parse(n.Body, time.Now()); err == nil {
+				n.Body, r.Name, r.Description = p.Body, p.Name, p.Description
+				if p.Name != "" || p.Description != "" {
+					kindHint = library.KindSkill
+				}
+			}
+		}
+	}
+	n.Title = strings.TrimSpace(n.Title)
+	if n.Title == "" {
+		n.Title = titleOf(r.Name, n.Body, n.Source)
 		if n.Title == "" {
-			n.Title = titleOf(r.Name, r.Body, n.Source)
+			n.Title = firstLine(n.Body)
 		}
-		if n.Summary == "" {
-			n.Summary = r.Description
+	}
+	if n.Summary == "" {
+		n.Summary = r.Description
+	}
+	if strings.TrimSpace(n.Summary) == "" {
+		n.Summary = firstLine(n.Body)
+	}
+	if strings.TrimSpace(n.Author) == "" {
+		n.Author = inferAuthor(n.Source)
+		if n.Author == "" {
+			n.Author = DefaultAuthor()
 		}
+	}
+	if n.Kind == "" {
+		n.Kind = string(kindHint)
+	}
+	kind, ok := library.ParseKind(n.Kind)
+	if !ok {
+		return library.Entry{}, Fail(Usage, "kind must be prompt or skill")
+	}
+	if n.Category == "" {
+		n.Category = string(inferCategory(n.Title, n.Summary, n.Body, kind))
 	}
 	id := library.ID(n.ID)
 	if n.ID == "" {
@@ -422,14 +465,11 @@ func (a *App) Add(n NewEntry) (library.Entry, error) {
 	if _, ok := library.ParseID(string(id)); !ok {
 		return library.Entry{}, Fail(Usage, "cannot make an id from title %q; pass --id or --title", n.Title)
 	}
-	if n.Kind == "" {
-		n.Kind = "prompt"
-	}
-	if n.Summary == "" {
-		n.Summary = firstLine(n.Body)
+	if dup, why := a.duplicateOf(id, n.Title, n.Author, n.Source, n.Body); dup != "" {
+		return library.Entry{}, Fail(Conflict, "already in the library as %s (%s); save it with `mys save %s`", dup, why, dup)
 	}
 	draft := library.Entry{ID: id, Title: strings.TrimSpace(n.Title), Author: strings.TrimSpace(n.Author), Summary: strings.TrimSpace(n.Summary),
-		Kind: library.Kind(n.Kind), Category: library.Category(strings.ToLower(n.Category)),
+		Kind: kind, Category: library.Category(strings.ToLower(n.Category)),
 		Origin: library.Contributed{}, Source: n.Source, Text: text, Body: n.Body}
 	e, err := library.Decode(id, a.Lib.Path(id), library.Encode(draft))
 	if err != nil {
@@ -444,7 +484,36 @@ func (a *App) Add(n NewEntry) (library.Entry, error) {
 	} else if err != nil {
 		return library.Entry{}, err
 	}
+	if l, lerr := library.Load(a.Lib.Dir, library.LoadOptions{}); lerr == nil {
+		a.Lib = l
+	}
+	if e.Kind == library.KindSkill {
+		if _, err := a.installEntry(e, ""); err != nil {
+			return library.Entry{}, err
+		}
+	}
 	return e, nil
+}
+
+// duplicateOf finds an existing library entry with the same id, source file (ignoring the
+// GitHub ref), text, or title and author.
+func (a *App) duplicateOf(id library.ID, title, author, src, body string) (library.ID, string) {
+	c := source.Canonical(src)
+	h := library.TextHash(body)
+	ta := strings.ToLower(strings.TrimSpace(title)) + "\x00" + strings.ToLower(strings.TrimSpace(author))
+	for _, e := range a.Lib.Entries() {
+		switch {
+		case c != "" && source.Canonical(e.Source) == c:
+			return e.ID, "same source"
+		case e.BodyHash() == h:
+			return e.ID, "same text"
+		case strings.ToLower(strings.TrimSpace(e.Title))+"\x00"+strings.ToLower(strings.TrimSpace(e.Author)) == ta:
+			return e.ID, "same title and author"
+		case e.ID == id:
+			return e.ID, "same id"
+		}
+	}
+	return "", ""
 }
 
 func readFailure(link string, err error) error {

@@ -123,9 +123,6 @@ func (s *server) routes() http.Handler {
 		if err := json.NewDecoder(io.LimitReader(r.Body, 1<<20)).Decode(&n); err != nil {
 			return nil, app.Fail(app.Usage, "bad request")
 		}
-		if n.Author == "" {
-			n.Author = app.DefaultAuthor()
-		}
 		e, err := a.Add(n)
 		return map[string]string{"id": string(e.ID)}, err
 	}))

@@ -168,8 +168,8 @@ export function addForm(categories, { local }) {
 <label>Title<input name="title" maxlength="120"${local ? "" : " required"}></label>
 <label>Summary<input name="summary" maxlength="280"${local ? "" : " required"}></label>
 <label>Author<input name="author" maxlength="80" autocomplete="nickname"${local ? "" : " required"}></label>
-<div class="pair"><label>Category<select name="category" required><option value=""></option>${opts}</select></label>
-<label>Kind<select name="kind"><option value="prompt">Prompt</option><option value="skill">Skill</option></select></label></div>
+<div class="pair"><label>Category<select name="category"${local ? "" : " required"}>${local ? '<option value="">Auto</option>' : '<option value=""></option>'}${opts}</select></label>
+<label>Kind<select name="kind">${local ? '<option value="">Auto</option>' : ""}<option value="prompt">Prompt</option><option value="skill">Skill</option></select></label></div>
 ${local ? "" : '<div id="turnstile"></div>'}
 <button class="btn btn-solid" type="submit">${local ? "Add" : "Send for review"}</button>
 <p class="form-status" id="form-status" role="status"></p>

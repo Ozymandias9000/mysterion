@@ -38,9 +38,9 @@ Usage: mys <command> [args] [--json] [--library DIR]
   read, r <id>        peek at an entry or offloaded skill without recording a use (--raw for body only)
   stats, uses         usage counts by source (--since 7d|24h|YYYY-MM-DD, --prune [--days 30], --recent N)
   next, n             print the top-ranked entry you have not tried, and mark it tried (--raw for body only)
-  add                 add an entry: --category C and either --source URL (follow the link: its
-                      text is read now and title/summary come from it) or a body from --file F
-                      or stdin with --title T; also [--author A] [--summary S] [--kind K] [--id ID]
+  add                 add an entry: --source URL (its text is read now; title, summary, author,
+                      kind, category come from it) or a body from --file F or stdin; override
+                      any with [--title T] [--author A] [--summary S] [--kind K] [--category C] [--id ID]
   classify <id> <c>   move an entry to category c
   vote, v <id>        vote for an entry on the public site (needs network)
   sync                fetch the public vote counts and the current text of linked entries
@@ -164,10 +164,10 @@ var aliases = map[string]string{
 	"s": "search", "find": "search",
 	"ls": "list",
 	"r":  "read", "get": "read", "show": "read",
-	"u":    "use",
-	"uses": "stats",
-	"n":    "next",
-	"v":    "vote",
+	"u":      "use",
+	"uses":   "stats",
+	"n":      "next",
+	"v":      "vote",
 	"i":      "install",
 	"save":   "install",
 	"fav":    "install",
@@ -176,7 +176,7 @@ var aliases = map[string]string{
 	"unsave": "remove",
 	"unfav":  "remove",
 	"unstar": "remove",
-	"cats": "categories",
+	"cats":   "categories",
 }
 
 var commandNames = []string{
@@ -901,17 +901,14 @@ func cmdAdd(c *ctx) error {
 	var n app.NewEntry
 	c.fs.StringVar(&n.Title, "title", "", "")
 	c.fs.StringVar(&n.Summary, "summary", "", "")
-	c.fs.StringVar(&n.Author, "author", defaultAuthor(), "")
+	c.fs.StringVar(&n.Author, "author", "", "")
 	c.fs.StringVar(&n.Category, "category", "", "")
-	c.fs.StringVar(&n.Kind, "kind", "prompt", "")
+	c.fs.StringVar(&n.Kind, "kind", "", "")
 	c.fs.StringVar(&n.Source, "source", "", "")
 	c.fs.StringVar(&n.ID, "id", "", "")
 	file := c.fs.String("file", "", "")
 	if err := c.parse(0, 0); err != nil {
 		return err
-	}
-	if n.Category == "" {
-		return app.Fail(app.Usage, "add needs --category (one of: %s)", strings.Join(library.CategoryIDs(), ", "))
 	}
 	var body []byte
 	var err error
@@ -928,9 +925,6 @@ func cmdAdd(c *ctx) error {
 		}
 	case n.Source == "":
 		return app.Fail(app.Usage, "add needs --source URL to follow, or a body from --file F or piped on stdin")
-	}
-	if strings.TrimSpace(string(body)) != "" && n.Title == "" {
-		return app.Fail(app.Usage, "add with a pasted body needs --title")
 	}
 	a, err := c.open(false)
 	if err != nil {
