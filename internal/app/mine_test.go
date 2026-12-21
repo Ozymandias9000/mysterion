@@ -14,6 +14,8 @@ func TestMineInstalledAndLocal(t *testing.T) {
 	t.Setenv("HOME", home)
 	t.Setenv("XDG_STATE_HOME", filepath.Join(home, "state"))
 	t.Setenv("XDG_DATA_HOME", filepath.Join(home, "data"))
+	t.Setenv("BB_DATA_DIR", "")
+	t.Setenv("MYSTERION_BB_SKILLS", "")
 	t.Setenv("MYSTERION_LIBRARY", "")
 	a, err := Open("", false)
 	if err != nil {
@@ -60,8 +62,16 @@ func TestMineInstalledAndLocal(t *testing.T) {
 		t.Fatal("installed copy changed on its own")
 	}
 
+	// The installed copy is linked into BB and removed with it.
+	bbLink := filepath.Join(home, ".bb", "skills", "matt-grilling")
+	if target, err := os.Readlink(bbLink); err != nil || target != filepath.Join(savedDir, "matt-grilling") {
+		t.Fatalf("BB link = %q, %v", target, err)
+	}
 	if _, err := a.Remove("matt-grilling"); err != nil {
 		t.Fatal(err)
+	}
+	if _, err := os.Lstat(bbLink); !os.IsNotExist(err) {
+		t.Fatalf("BB link left behind: %v", err)
 	}
 	if _, err := os.Stat(filepath.Join(hand, "SKILL.md")); err != nil {
 		t.Fatal("remove touched a skill Mysterion did not install")

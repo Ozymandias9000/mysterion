@@ -304,6 +304,11 @@ func (a *App) Install(id, dir string) (install.Result, error) {
 	if err != nil {
 		return install.Result{}, err
 	}
+	return a.installEntry(e, dir)
+}
+
+func (a *App) installEntry(e library.Entry, dir string) (install.Result, error) {
+	var err error
 	if dir == "" {
 		if dir, err = install.DefaultDir(); err != nil {
 			return install.Result{}, err
@@ -329,6 +334,9 @@ func (a *App) Install(id, dir string) (install.Result, error) {
 			r.CreatedRoot = prev.CreatedRoot
 		}
 		res = r
+		if err := linkBBSkill(e.ID, r.Path); err != nil {
+			return err
+		}
 		s.Installed[e.ID] = state.Install{Path: r.Path, CreatedRoot: r.CreatedRoot, At: time.Now().UTC(), Hash: e.BodyHash()}
 		if _, ok := s.Tried[e.ID]; !ok {
 			s.Tried[e.ID] = time.Now().UTC()
@@ -352,6 +360,9 @@ func (a *App) Remove(id string) (string, error) {
 			return Fail(NotFound, "%s is not installed", id)
 		}
 		if err := install.Remove(pid, in.Path, in.CreatedRoot); err != nil {
+			return err
+		}
+		if err := unlinkBBSkill(pid, in.Path); err != nil {
 			return err
 		}
 		path = in.Path

@@ -14,6 +14,8 @@ func testServer(t *testing.T) (*server, http.Handler) {
 	t.Setenv("HOME", home)
 	t.Setenv("XDG_STATE_HOME", filepath.Join(home, "state"))
 	t.Setenv("XDG_DATA_HOME", filepath.Join(home, "data"))
+	t.Setenv("BB_DATA_DIR", "")
+	t.Setenv("MYSTERION_BB_SKILLS", "")
 	t.Setenv("MYSTERION_LIBRARY", "")
 	t.Setenv("MYSTERION_API", "http://127.0.0.1:1") // nothing listens: offline
 	s := &server{token: "t0ken", hosts: map[string]bool{"127.0.0.1:7979": true}, net: "offline"}

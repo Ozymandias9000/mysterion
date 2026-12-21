@@ -205,6 +205,8 @@ func TestMyLibraryScopedSearchAndSave(t *testing.T) {
 	t.Setenv("XDG_STATE_HOME", filepath.Join(home, "state"))
 	t.Setenv("XDG_DATA_HOME", filepath.Join(home, "data"))
 	t.Setenv("XDG_CACHE_HOME", filepath.Join(home, "cache"))
+	t.Setenv("BB_DATA_DIR", "")
+	t.Setenv("MYSTERION_BB_SKILLS", "")
 	skillsDir := filepath.Join(home, "data", "mysterion", "skills")
 	t.Setenv("MYSTERION_SKILLS", skillsDir)
 	libDir := seedCLILib(t)
